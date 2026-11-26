@@ -1,0 +1,25 @@
+{
+  "name": "smart-grand-prix-root",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "smart-grand-prix-starter/frontend",
+    "smart-grand-prix-starter/backend"
+  ],
+  "scripts": {
+    "dev": "npm run build --workspace=smart-grand-prix-starter/frontend && npm run dev --workspace=smart-grand-prix-starter/backend",
+    "build": "npm run build --workspace=smart-grand-prix-starter/frontend && npm run build --workspace=smart-grand-prix-starter/backend",
+    "start": "npm run start --workspace=smart-grand-prix-starter/backend",
+    "typecheck": "npm run typecheck --workspace=smart-grand-prix-starter/frontend && npm run typecheck --workspace=smart-grand-prix-starter/backend",
+    "lint": "npm run typecheck",
+    "test": "npx tsx --test smart-grand-prix-starter/backend/src/lib/domain.test.ts smart-grand-prix-starter/backend/src/lib/security.test.ts smart-grand-prix-starter/backend/src/app.test.ts smart-grand-prix-starter/frontend/src/lib/formatters.test.ts",
+    "db:generate": "npm run db:generate --workspace=smart-grand-prix-starter/backend",
+    "db:seed": "npm run db:seed --workspace=smart-grand-prix-starter/backend"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@types/multer": "^2.3.0",
+    "lucide-react": "^1.78.0",
+    "multer": "^2.5.0"
+  }
+}

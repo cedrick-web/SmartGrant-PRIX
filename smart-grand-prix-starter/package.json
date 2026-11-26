@@ -7,11 +7,15 @@
     "backend"
   ],
   "scripts": {
-    "dev": "concurrently -k \"npm run dev --workspace frontend\" \"npm run dev --workspace backend\"",
+    "dev": "npm run build --workspace frontend && npm run dev --workspace backend",
     "build": "npm run build --workspace frontend && npm run build --workspace backend",
+    "start": "npm run start --workspace backend",
     "typecheck": "npm run typecheck --workspace frontend && npm run typecheck --workspace backend",
+    "lint": "npm run typecheck",
+    "test": "npx tsx --test backend/src/lib/domain.test.ts backend/src/lib/security.test.ts backend/src/app.test.ts frontend/src/lib/formatters.test.ts",
     "db:generate": "npm run db:generate --workspace backend",
-    "db:migrate": "npm run db:migrate --workspace backend"
+    "db:migrate": "npm run db:migrate --workspace backend",
+    "db:seed": "npm run db:seed --workspace backend"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

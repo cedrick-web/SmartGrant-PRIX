@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/types.ts","./src/components/DirectorySection.tsx","./src/components/IntelligenceSection.tsx","./src/components/OverviewSection.tsx","./src/components/TalentCredentialsSection.tsx","./src/components/WorkspaceSection.tsx","./src/lib/api.ts","./src/lib/formatters.ts"],"version":"5.9.3"}
